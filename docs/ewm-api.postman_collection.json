@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Dark Warehouse Automation Hub - EWM APIs",
+    "_postman_id": "8fd7f915-7353-4639-9984-7da1729f7f40",
+    "description": "Demo collection for 360-degree EWM flow: stock check, task completion, and physical blockage exception.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1) Stock Check (Low-Stock Trigger)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"materialId\": \"MAT-1000\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/ewm/stock-check",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ewm",
+            "stock-check"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2) Task Update (PENDING -> COMPLETED)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"taskId\": 1,\n  \"robotId\": \"RB-01\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/ewm/task-update",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ewm",
+            "task-update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3) Exception (Physical Blockage)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"robotId\": \"RB-01\",\n  \"binLocation\": \"BIN-A1-01\",\n  \"reason\": \"Physical Blockage\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/ewm/exception",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ewm",
+            "exception"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

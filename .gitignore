@@ -1,0 +1,13 @@
+# Maven
+/target/
+
+# IntelliJ
+/.idea/
+*.iml
+
+# VS Code local settings
+/.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

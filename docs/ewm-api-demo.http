@@ -1,0 +1,31 @@
+### Dark Warehouse Automation Hub - 360° EWM Demo Requests
+### Use in VS Code REST Client or copy as cURL equivalents.
+
+@baseUrl = http://localhost:8081
+
+### 1) Stock Check (Triggers n8n webhook when quantity < threshold)
+POST {{baseUrl}}/api/ewm/stock-check
+Content-Type: application/json
+
+{
+  "materialId": "MAT-1000"
+}
+
+### 2) Task Update (Robot completes task; allowed transition PENDING -> COMPLETED)
+POST {{baseUrl}}/api/ewm/task-update
+Content-Type: application/json
+
+{
+  "taskId": 1,
+  "robotId": "RB-01"
+}
+
+### 3) Exception (n8n notifies physical blockage; robot/task moved to blocked flow)
+POST {{baseUrl}}/api/ewm/exception
+Content-Type: application/json
+
+{
+  "robotId": "RB-01",
+  "binLocation": "BIN-A1-01",
+  "reason": "Physical Blockage"
+}
