@@ -19,6 +19,9 @@ public class Stock {
     @Column(nullable = false)
     private Integer threshold;
 
+    @Column
+    private Boolean lowStockAlertActive = false;
+
     public String getMaterialId() {
         return materialId;
     }
@@ -41,5 +44,13 @@ public class Stock {
 
     public void setThreshold(Integer threshold) {
         this.threshold = threshold;
+    }
+
+    public Boolean getLowStockAlertActive() {
+        return lowStockAlertActive;
+    }
+
+    public void setLowStockAlertActive(Boolean lowStockAlertActive) {
+        this.lowStockAlertActive = lowStockAlertActive;
     }
 }

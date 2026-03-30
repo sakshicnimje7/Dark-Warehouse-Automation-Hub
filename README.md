@@ -49,6 +49,18 @@ Use these H2 login values:
 }
 ```
 
+### 4) Realtime Event Stream
+`GET /api/ewm/events`
+
+Returns a live `text/event-stream` feed with lifecycle events (`SENSE`, `DECIDE_ACT`, `ESCALATE`).
+
+## Proactive Monitoring
+
+- Scheduled stock monitoring runs every 15 seconds by default.
+- First low-stock detection triggers webhook alert and sets an alert-active flag.
+- Duplicate low-stock alerts are suppressed until stock recovers above threshold.
+- Blockage escalation is forwarded to both n8n and Telegram webhook channels.
+
 ## Quick Test (PowerShell)
 
 ```powershell

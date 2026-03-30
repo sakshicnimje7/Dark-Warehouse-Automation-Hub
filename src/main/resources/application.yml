@@ -21,3 +21,7 @@ integration:
     webhook-url: http://localhost:5678/webhook/warehouse-events
   telegram:
     webhook-url: https://example.org/mock-telegram-webhook
+
+monitoring:
+  stock:
+    fixed-delay-ms: 15000

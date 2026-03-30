@@ -11,13 +11,13 @@ async function parseResponse(response) {
 }
 
 sap.ui.getCore().attachInit(function () {
-  const baseUrl = window.location.origin;
+  const baseUrl = globalThis.location.origin;
   const JSONModel = sap.ui.model.json.JSONModel;
   const MessageToast = sap.m.MessageToast;
 
   const model = new JSONModel({
     serviceStatus: "connected",
-    endpointCount: 3,
+    endpointCount: 4,
     lastAction: "Ready",
     lastActionState: "None",
     apiPreview: "{}"
@@ -40,6 +40,40 @@ sap.ui.getCore().attachInit(function () {
     model.setProperty("/lastAction", title);
     model.setProperty("/lastActionState", state || "Information");
     model.setProperty("/apiPreview", formatted);
+  }
+
+  function appendResult(title, payload, state) {
+    const currentValue = resultArea.getValue() || "";
+    const formatted = stringifyPayload(payload);
+    const line = "[" + new Date().toLocaleTimeString() + "] " + title + "\n" + formatted;
+    resultArea.setValue(line + "\n\n" + currentValue);
+    model.setProperty("/lastAction", title);
+    model.setProperty("/lastActionState", state || "Information");
+    model.setProperty("/apiPreview", formatted);
+  }
+
+  function connectRealtimeStream() {
+    if (!globalThis.EventSource) {
+      appendResult("Realtime Stream Unsupported", "This browser does not support server-sent events.", "Warning");
+      return;
+    }
+
+    const eventSource = new EventSource(baseUrl + "/api/ewm/events");
+
+    eventSource.addEventListener("ewm-event", function (event) {
+      try {
+        const payload = JSON.parse(event.data);
+        const stage = payload.stage ? payload.stage + " | " : "";
+        appendResult("Realtime " + stage + payload.action, payload.payload, "Information");
+      } catch (err) {
+        appendResult("Realtime Event Parse Error", err.message, "Warning");
+      }
+    });
+
+    eventSource.onerror = function () {
+      appendResult("Realtime Stream", "Connection interrupted. Refresh page to reconnect stream.", "Warning");
+      eventSource.close();
+    };
   }
 
   async function callGet(path) {
@@ -303,4 +337,5 @@ sap.ui.getCore().attachInit(function () {
   page.setModel(model);
   app.addPage(page);
   app.placeAt("content");
+  connectRealtimeStream();
 });

@@ -45,6 +45,8 @@ public class WebhookIntegrationService {
         payload.put("robotId", exception.getRobotId());
         payload.put("binLocation", exception.getBinLocation());
         payload.put("message", exception.getMessage());
+
+        postSafely(n8nWebhookUrl, payload, "n8n blockage webhook");
         postSafely(telegramWebhookUrl, payload, "Telegram blockage webhook");
     }
 
