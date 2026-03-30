@@ -61,6 +61,22 @@ Returns a live `text/event-stream` feed with lifecycle events (`SENSE`, `DECIDE_
 - Duplicate low-stock alerts are suppressed until stock recovers above threshold.
 - Blockage escalation is forwarded to both n8n and Telegram webhook channels.
 
+## n8n Integration Setup
+
+1. Create an n8n workflow with a Webhook trigger (method: `POST`, path: `warehouse-events`).
+2. Add optional token validation in n8n by checking header `X-EWM-Token`.
+3. Set environment variables before running Spring Boot:
+
+```powershell
+$env:N8N_WEBHOOK_URL="http://localhost:5678/webhook/warehouse-events"
+$env:N8N_AUTH_TOKEN="your-shared-secret"
+$env:TELEGRAM_WEBHOOK_URL="https://your-telegram-adapter/webhook"
+```
+
+4. Run the app and trigger:
+  - `POST /api/ewm/stock-check` for low stock workflow
+  - `POST /api/ewm/exception` for blockage escalation workflow
+
 ## Quick Test (PowerShell)
 
 ```powershell

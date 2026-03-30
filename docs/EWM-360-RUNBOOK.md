@@ -31,6 +31,11 @@ The system models a complete warehouse control loop:
 - **Telegram Webhook (Mocked)**: critical blockage alerting.
 - **SSE Stream**: live process events over `text/event-stream`.
 
+### n8n Wiring Notes
+- n8n endpoint is configurable through `N8N_WEBHOOK_URL`.
+- Optional shared-secret header is supported via `X-EWM-Token` (configured by `N8N_AUTH_TOKEN`).
+- Stock low-threshold and blockage events are both forwarded to n8n.
+
 ## 5) Demo Sequence
 Use either:
 - `docs/ewm-api.postman_collection.json` in Postman, or
